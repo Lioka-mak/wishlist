@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш Вишлист</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .user-name {
+            color: var(--tg-theme-hint-color, #aaaaaa);
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: var(--tg-theme-button-color, #248bcf);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎁 Наш Вишлист</h1>
+    <div class="user-name" id="greeting">Загрузка...</div>
+
+    <button class="btn" onclick="sendAlert()">Проверить связь</button>
+
+    <script>
+        // Инициализируем Telegram Web App
+        const tg = window.Telegram.WebApp;
+        
+        // Расширяем приложение на максимальную высоту экрана
+        tg.expand();
+
+        // Получаем данные пользователя
+        const user = tg.initDataUnsafe?.user;
+        if (user) {
+            document.getElementById('greeting').innerText = `Привет, ${user.first_name}!`;
+        } else {
+            document.getElementById('greeting').innerText = `Привет, Аноним! (Открой меня внутри TG)`;
+        }
+
+        // Функция для проверки, что всё работает
+        function sendAlert() {
+            tg.showAlert("Ура! Связь с Телеграмом установлена!");
+        }
+    </script>
+</body>
+</html>
