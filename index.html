@@ -35,6 +35,7 @@
             cursor: pointer;
             width: 100%;
             max-width: 300px;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -43,14 +44,15 @@
     <h1>🎁 Наш Вишлист</h1>
     <div class="user-name" id="greeting">Загрузка...</div>
 
-    <button class="btn" onclick="sendAlert()">Проверить связь</button>
+    <button class="btn" onclick="sendAlert()">Проверить связь с сервером</button>
 
     <script>
         // Инициализируем Telegram Web App
         const tg = window.Telegram.WebApp;
-        
-        // Расширяем приложение на максимальную высоту экрана
         tg.expand();
+
+        // Ссылка на ваш запущенный ngrok-туннель
+        const API_URL = "https://eternity-quote-retinal.ngrok-free.dev";
 
         // Получаем данные пользователя
         const user = tg.initDataUnsafe?.user;
@@ -60,9 +62,17 @@
             document.getElementById('greeting').innerText = `Привет, Аноним! (Открой меня внутри TG)`;
         }
 
-        // Функция для проверки, что всё работает
-        function sendAlert() {
-            tg.showAlert("Ура! Связь с Телеграмом установлена!");
+        // Функция для проверки связи с сервером через fetch
+        async function sendAlert() {
+            try {
+                // Делаем запрос на ваш Python-сервер
+                const response = await fetch(`${API_URL}/`);
+                const data = await response.json();
+                
+                tg.showAlert("Сервер ответил: " + JSON.stringify(data));
+            } catch (error) {
+                tg.showAlert("Ошибка связи с сервером: " + error.message);
+            }
         }
     </script>
 </body>
